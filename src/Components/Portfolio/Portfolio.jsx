@@ -14,7 +14,9 @@ const Portfolio = () => {
             <div className="portfolio-container">
                 {mywork_data.map((work) => (
                     <div key={work.w_no} className="portfolio-work-card">
-                        <img className="portfolio-img" src={work.w_img} alt={work.w_name} loading="lazy" />
+                        <div className="portfolio-img-wrapper">
+                            <img className="portfolio-img" src={work.w_img} alt={work.w_name} loading="lazy" />
+                        </div>
                         <div className="portfolio-details">
                             <h3>{work.w_name}</h3>
                             {work.description && <p className="portfolio-desc">{work.description}</p>}
