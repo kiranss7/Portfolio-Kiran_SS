@@ -5,7 +5,7 @@
     align-items: center;
     justify-content: center;
     gap: 80px;
-    padding: 0 10% 80px;
+    padding: 0 5% 80px;
     scroll-margin-top: 6rem;
 }
 
@@ -15,10 +15,10 @@
 
 .certifications-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
     width: 100%;
-    max-width: 1000px;
+    max-width: 1360px;
     margin: 0 auto;
 }
 
@@ -26,7 +26,8 @@
     background-color: #161616;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
-    padding: 28px;
+    padding: 22px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -42,14 +43,14 @@
 .certification-header {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 16px;
 }
 
 .cert-icon-wrapper {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     background: rgba(168, 85, 247, 0.12);
     border: 1px solid rgba(168, 85, 247, 0.25);
     display: flex;
@@ -59,7 +60,7 @@
 }
 
 .cert-icon {
-    font-size: 20px;
+    font-size: 18px;
     color: #c084fc;
 }
 
@@ -71,7 +72,7 @@
 }
 
 .cert-issuer {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: #F3F4F6;
     letter-spacing: 0.3px;
@@ -81,7 +82,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 13px;
+    font-size: 12.5px;
     color: #9CA3AF;
 }
 
@@ -97,11 +98,11 @@
 }
 
 .cert-title {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
     color: #FFFFFF;
-    line-height: 1.4;
-    margin-bottom: 14px;
+    line-height: 1.35;
+    margin-bottom: 12px;
     background: linear-gradient(270deg, #DF8908 10%, #B415FF 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -114,9 +115,9 @@
     gap: 3px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 8px 12px;
+    padding: 8px 10px;
     border-radius: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .cert-id-label {
@@ -128,23 +129,23 @@
 }
 
 .cert-id-value {
-    font-size: 13px;
+    font-size: 12px;
     font-family: monospace;
     color: #E5E7EB;
-    word-break: break-all;
+    overflow-wrap: anywhere;
 }
 
 .cert-skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
+    gap: 6px;
+    margin-bottom: 20px;
 }
 
 .cert-skill-tag {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 500;
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: 9999px;
     background: rgba(168, 85, 247, 0.08);
     border: 1px solid rgba(168, 85, 247, 0.2);
@@ -169,9 +170,9 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 10px 18px;
+    padding: 9px 14px;
     border-radius: 50px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
@@ -204,6 +205,12 @@
 
 .btn-icon {
     font-size: 13px;
+}
+
+@media (max-width: 1024px) {
+    .certifications-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 768px) {
