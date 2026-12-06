@@ -53,6 +53,63 @@ const certificationsData = [
     }
 ];
 
+const CertificationCard = ({ cert }) => (
+    <article className="certification-card">
+        <div className="certification-top">
+            <div className="certification-header">
+                <div className="cert-icon-wrapper" aria-hidden="true">
+                    <FaAward className="cert-icon" />
+                </div>
+                <div className="cert-header-meta">
+                    <span className="cert-issuer">{cert.issuer}</span>
+                    <span className="cert-date">
+                        <FaCalendarAlt className="date-icon" /> {cert.date}
+                    </span>
+                </div>
+            </div>
+
+            <div className="certification-body">
+                <h2 className="cert-title">{cert.title}</h2>
+                <div className="cert-id-badge">
+                    <span className="cert-id-label">{cert.credentialLabel}:</span>
+                    <span className="cert-id-value">{cert.credentialId}</span>
+                </div>
+
+                <div className="cert-skills">
+                    {cert.skills.map((skill) => (
+                        <span key={skill} className="cert-skill-tag">{skill}</span>
+                    ))}
+                </div>
+            </div>
+        </div>
+
+        <div className="certification-actions">
+            <a
+                href={cert.pdfPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cert-btn cert-btn-primary"
+                aria-label={`Open ${cert.title} PDF certificate in new tab`}
+            >
+                <FaFilePdf className="btn-icon" />
+                <span>View Certificate</span>
+            </a>
+            {cert.secondaryLink && (
+                <a
+                    href={cert.secondaryLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cert-btn cert-btn-secondary"
+                    aria-label={cert.secondaryLink.ariaLabel}
+                >
+                    <FaExternalLinkAlt className="btn-icon" />
+                    <span>{cert.secondaryLink.label}</span>
+                </a>
+            )}
+        </div>
+    </article>
+);
+
 const Certifications = () => {
     return (
         <section id="certifications" className="certifications scroll-mt-24">
@@ -63,58 +120,7 @@ const Certifications = () => {
 
             <div className="certifications-grid">
                 {certificationsData.map((cert) => (
-                    <article key={cert.title} className="certification-card">
-                        <div className="certification-header">
-                            <div className="cert-icon-wrapper" aria-hidden="true">
-                                <FaAward className="cert-icon" />
-                            </div>
-                            <div className="cert-header-meta">
-                                <span className="cert-issuer">{cert.issuer}</span>
-                                <span className="cert-date">
-                                    <FaCalendarAlt className="date-icon" /> {cert.date}
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="certification-body">
-                            <h2 className="cert-title">{cert.title}</h2>
-                            <div className="cert-id-badge">
-                                <span className="cert-id-label">{cert.credentialLabel}:</span>
-                                <span className="cert-id-value">{cert.credentialId}</span>
-                            </div>
-
-                            <div className="cert-skills">
-                                {cert.skills.map((skill) => (
-                                    <span key={skill} className="cert-skill-tag">{skill}</span>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="certification-actions">
-                            <a
-                                href={cert.pdfPath}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="cert-btn cert-btn-primary"
-                                aria-label={`Open ${cert.title} PDF certificate in new tab`}
-                            >
-                                <FaFilePdf className="btn-icon" />
-                                <span>View Certificate</span>
-                            </a>
-                            {cert.secondaryLink && (
-                                <a
-                                    href={cert.secondaryLink.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="cert-btn cert-btn-secondary"
-                                    aria-label={cert.secondaryLink.ariaLabel}
-                                >
-                                    <FaExternalLinkAlt className="btn-icon" />
-                                    <span>{cert.secondaryLink.label}</span>
-                                </a>
-                            )}
-                        </div>
-                    </article>
+                    <CertificationCard key={cert.title} cert={cert} />
                 ))}
             </div>
         </section>

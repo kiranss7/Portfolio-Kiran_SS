@@ -5,46 +5,44 @@
     align-items: center;
     justify-content: center;
     gap: 80px;
-    padding: 0 3% 80px;
+    padding: 0 5% 80px;
     scroll-margin-top: 100px;
 }
 
 .portfolio-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 24px;
     width: 100%;
-    max-width: 1360px;
+    max-width: 1260px;
     margin: 0 auto;
 }
 
 .portfolio-work-card {
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     overflow: hidden;
     min-width: 0;
-    aspect-ratio: 1 / 1;
-    cursor: pointer;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.3s ease;
     background: #161616;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    justify-content: space-between;
 }
 
 .portfolio-img-wrapper {
     width: 100%;
-    border-radius: 15px;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     flex-shrink: 0;
 }
 
 .portfolio-img {
     width: 100%;
-    aspect-ratio: 16 / 9.5;
-    object-fit: fill;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
     display: block;
     transition: transform 0.5s ease;
 }
@@ -54,32 +52,38 @@
 }
 
 .portfolio-work-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(168, 85, 247, 0.55);
-    box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.3);
+    transform: translateY(-4px);
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.25);
 }
 
 .portfolio-details {
-    padding: 2px 4px 4px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    justify-content: space-between;
     flex-grow: 1;
     min-height: 0;
 }
 
+.portfolio-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .portfolio-details h3 {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 600;
-    color: #FFF;
-    letter-spacing: 0.3px;
-    line-height: 1.25;
+    color: #FFFFFF;
+    letter-spacing: 0.2px;
+    line-height: 1.3;
 }
 
 .portfolio-desc {
     font-size: 14px;
-    color: #B8B8B8;
-    line-height: 1.45;
+    color: #A0A0A0;
+    line-height: 1.5;
     text-align: left;
 }
 
@@ -87,23 +91,23 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 2px;
 }
 
 .tech-badge {
     padding: 4px 10px;
-    border-radius: 50px;
-    background: rgba(180, 21, 255, 0.08);
-    border: 1px solid rgba(180, 21, 255, 0.22);
-    color: #e0d4ff;
-    font-size: 12.5px;
+    border-radius: 9999px;
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    color: #E9D5FF;
+    font-size: 12px;
     font-weight: 500;
 }
 
 .portfolio-links {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     margin-top: auto;
+    padding-top: 16px;
 }
 
 .portfolio-btn {
@@ -112,38 +116,39 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 8px 12px;
-    border-radius: 50px;
-    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: all 0.25s ease;
 }
 
 .demo-btn {
     background: linear-gradient(264deg, #DF8908 -5.09%, #B415FF 102.06%);
-    color: #FFF;
-    border: 2px solid transparent;
+    color: #FFFFFF;
+    border: 1px solid transparent;
 }
 
 .github-btn {
-    background: transparent;
-    color: #FFF;
-    border: 2px solid #FFF;
+    background: rgba(255, 255, 255, 0.04);
+    color: #D1D5DB;
+    border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .portfolio-btn:hover {
-    transform: scale(1.05);
+    transform: translateY(-2px);
 }
 
 .demo-btn:hover {
-    box-shadow: 0 4px 15px rgba(223, 137, 8, 0.4);
-    border-color: #FFF;
+    box-shadow: 0 4px 16px rgba(180, 21, 255, 0.35);
 }
 
 .github-btn:hover {
-    border-color: #B415FF;
+    background: rgba(168, 85, 247, 0.12);
+    border-color: rgba(168, 85, 247, 0.4);
+    color: #FFFFFF;
 }
 
 .portfolio-showmore {
@@ -182,15 +187,6 @@
     .portfolio-container {
         grid-template-columns: repeat(2, 1fr);
         gap: 24px;
-    }
-
-    .portfolio-work-card {
-        aspect-ratio: auto;
-        padding: 14px;
-    }
-
-    .portfolio-img {
-        aspect-ratio: 16/10;
     }
 }
 
