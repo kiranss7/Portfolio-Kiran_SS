@@ -11,7 +11,11 @@ const certificationsData = [
         credentialLabel: "Type / Problem Track",
         skills: ['Cybersecurity', 'LLM Security', 'AI Red Teaming', 'RAG Security', 'Prompt Injection'],
         pdfPath: "/certificates/Hackathon.pdf",
-        verifyLink: null
+        secondaryLink: {
+            url: "https://prompt-shield-ai-ten.vercel.app/",
+            label: "Live Project",
+            ariaLabel: "Open PromptShield AI live project in new tab"
+        }
     },
     {
         title: "SQL (Basic) Skill Certification",
@@ -21,7 +25,11 @@ const certificationsData = [
         credentialLabel: "Credential / Ref ID",
         skills: ['SQL', 'Relational Databases', 'Queries', 'Data Filtering'],
         pdfPath: "/certificates/HackerRank_SQL_Basic.pdf",
-        verifyLink: "https://www.hackerrank.com/certificates/a6804dfc6fdf"
+        secondaryLink: {
+            url: "https://www.hackerrank.com/certificates/a6804dfc6fdf",
+            label: "Verify Online",
+            ariaLabel: "Verify SQL (Basic) Skill Certification online credential"
+        }
     },
     {
         title: "Python Full Stack Development",
@@ -31,7 +39,7 @@ const certificationsData = [
         credentialLabel: "Credential / Batch ID",
         skills: ['Python', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'React'],
         pdfPath: "/certificates/Python_Full_Stack.pdf",
-        verifyLink: null
+        secondaryLink: null
     },
     {
         title: "Machine Learning using Python (Internship)",
@@ -41,7 +49,7 @@ const certificationsData = [
         credentialLabel: "Registration / Ref ID",
         skills: ['Python', 'Machine Learning', 'Algorithms', 'Data Analysis'],
         pdfPath: "/certificates/Python%20ML%20Intern.pdf",
-        verifyLink: null
+        secondaryLink: null
     }
 ];
 
@@ -93,16 +101,16 @@ const Certifications = () => {
                                 <FaFilePdf className="btn-icon" />
                                 <span>View Certificate</span>
                             </a>
-                            {cert.verifyLink && (
+                            {cert.secondaryLink && (
                                 <a
-                                    href={cert.verifyLink}
+                                    href={cert.secondaryLink.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="cert-btn cert-btn-secondary"
-                                    aria-label={`Verify ${cert.title} online credential`}
+                                    aria-label={cert.secondaryLink.ariaLabel}
                                 >
                                     <FaExternalLinkAlt className="btn-icon" />
-                                    <span>Verify Online</span>
+                                    <span>{cert.secondaryLink.label}</span>
                                 </a>
                             )}
                         </div>
