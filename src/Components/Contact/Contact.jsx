@@ -1,7 +1,6 @@
 import './Contact.css'
 import theme_pattern from '../../assets/theme_pattern.svg'
 import mail_icon from '../../assets/mail_icon.svg'
-import call_icon from '../../assets/call_icon.svg'
 import location_icon from '../../assets/location_icon.svg'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 
@@ -51,9 +50,6 @@ const Contact = () => {
                     <div className="contact-details">
                         <div className="contact-detail">
                             <img src={mail_icon} alt="email" /> <p><a href="mailto:kiranss2709@gmail.com">kiranss2709@gmail.com</a></p>
-                        </div>
-                        <div className="contact-detail">
-                            <img src={call_icon} alt="phone" /> <p><a href="tel:+918050775481">+91 80507 75481</a></p>
                         </div>
 
                         <div className="contact-detail">
