@@ -5,16 +5,16 @@
     align-items: center;
     justify-content: center;
     gap: 80px;
-    padding: 0 4% 80px;
+    padding: 0 3% 80px;
     scroll-margin-top: 100px;
 }
 
 .portfolio-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 22px;
     width: 100%;
-    max-width: 1320px;
+    max-width: 1360px;
     margin: 0 auto;
 }
 
@@ -30,7 +30,7 @@
     background: #161616;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .portfolio-img-wrapper {
@@ -43,7 +43,7 @@
 
 .portfolio-img {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9.5;
     object-fit: fill;
     display: block;
     transition: transform 0.5s ease;
@@ -69,7 +69,7 @@
 }
 
 .portfolio-details h3 {
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 600;
     color: #FFF;
     letter-spacing: 0.3px;
@@ -77,9 +77,9 @@
 }
 
 .portfolio-desc {
-    font-size: 12px;
-    color: #A0A0A0;
-    line-height: 1.42;
+    font-size: 14px;
+    color: #B8B8B8;
+    line-height: 1.45;
     text-align: left;
 }
 
@@ -91,12 +91,12 @@
 }
 
 .tech-badge {
-    padding: 3px 9px;
+    padding: 4px 10px;
     border-radius: 50px;
     background: rgba(180, 21, 255, 0.08);
     border: 1px solid rgba(180, 21, 255, 0.22);
     color: #e0d4ff;
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 500;
 }
 
@@ -112,9 +112,9 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 8px 10px;
+    padding: 8px 12px;
     border-radius: 50px;
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
