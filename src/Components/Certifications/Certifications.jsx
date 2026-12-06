@@ -4,6 +4,16 @@ import { FaExternalLinkAlt, FaFilePdf, FaAward, FaCalendarAlt } from 'react-icon
 
 const certificationsData = [
     {
+        title: "AVISHKAAR 2026 – 24 Hrs Hackathon",
+        issuer: "JNNCE (CS&E & IEEE SB)",
+        date: "Nov – Dec 2026 (24 Hours)",
+        credentialId: "Certificate of Participation • PromptShield AI",
+        credentialLabel: "Type / Problem Track",
+        skills: ['Cybersecurity', 'LLM Security', 'AI Red Teaming', 'RAG Security', 'Prompt Injection'],
+        pdfPath: "/certificates/Hackathon.pdf",
+        verifyLink: null
+    },
+    {
         title: "SQL (Basic) Skill Certification",
         issuer: "HackerRank",
         date: "Jan 2025",

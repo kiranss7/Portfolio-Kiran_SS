@@ -15,10 +15,10 @@
 
 .certifications-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 24px;
     width: 100%;
-    max-width: 1152px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -204,12 +204,6 @@
 
 .btn-icon {
     font-size: 13px;
-}
-
-@media (max-width: 1024px) {
-    .certifications-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media (max-width: 768px) {
