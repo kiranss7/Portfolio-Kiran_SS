@@ -1,5 +1,6 @@
 import './Footer.css'
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
+import VisitorCounter from './VisitorCounter'
 
 const Footer = () => {
     return (
@@ -14,6 +15,7 @@ const Footer = () => {
             </div>
             <hr />
             <div className="footer-bottom">
+                <VisitorCounter />
                 <p className="footer-bottom-left">© 2026 Kiran S S. All rights reserved.</p>
             </div>
         </footer>

@@ -1,0 +1,56 @@
+.visitor-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    color: #a0a0a0;
+    letter-spacing: 0.5px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.visitor-counter:hover {
+    border-color: rgba(255, 120, 50, 0.4);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.counter-icon {
+    color: #c74feb;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.visitor-counter-count {
+    font-weight: 600;
+    background: linear-gradient(270deg, #DF8908 10%, #B415FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.visitor-counter-loading {
+    font-size: 0.85rem;
+    color: #9CA3AF;
+    animation: visitorPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes visitorPulse {
+    0%, 100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 0.9;
+    }
+}
+
+@media (max-width: 768px) {
+    .visitor-counter {
+        padding: 5px 12px;
+        font-size: 0.8rem;
+    }
+}
