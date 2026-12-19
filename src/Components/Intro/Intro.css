@@ -1,0 +1,80 @@
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #161513;
+    will-change: transform;
+    pointer-events: auto;
+}
+
+.intro-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 0 24px;
+    max-width: 100%;
+}
+
+.intro-name-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.15em;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.35rem, 7.5vw, 5.25rem);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1.1;
+    white-space: pre;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.intro-name-white {
+    color: #FFFFFF;
+}
+
+.intro-name-gradient {
+    background: linear-gradient(270deg, #DF8908 10%, #B415FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.intro-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 0.88em;
+    margin-left: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #B415FF 0%, #DF8908 100%);
+    animation: introCursorBlink 0.72s step-end infinite;
+}
+
+.intro-progress-track {
+    width: min(360px, 76vw);
+    height: 2px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.intro-progress-line {
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+    background: linear-gradient(90deg, #B415FF 0%, #DF8908 100%);
+}
+
+@keyframes introCursorBlink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}

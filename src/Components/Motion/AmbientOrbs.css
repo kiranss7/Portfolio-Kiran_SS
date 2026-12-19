@@ -1,0 +1,64 @@
+.ambient-orbs-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.32;
+}
+
+.ambient-orb-purple {
+    background: radial-gradient(
+        circle,
+        rgba(180, 21, 255, 0.28) 0%,
+        rgba(168, 85, 247, 0.14) 35%,
+        rgba(168, 85, 247, 0.04) 55%,
+        transparent 72%
+    );
+}
+
+.ambient-orb-orange {
+    background: radial-gradient(
+        circle,
+        rgba(223, 137, 8, 0.24) 0%,
+        rgba(249, 115, 22, 0.12) 35%,
+        rgba(249, 115, 22, 0.03) 55%,
+        transparent 72%
+    );
+}
+
+.ambient-orb-top {
+    top: 120vh;
+    left: -180px;
+    width: 680px;
+    height: 680px;
+}
+
+.ambient-orb-mid {
+    top: 230vh;
+    right: -180px;
+    width: 640px;
+    height: 640px;
+}
+
+.ambient-orb-low {
+    top: 350vh;
+    left: -160px;
+    width: 620px;
+    height: 620px;
+}
+
+@media (max-width: 768px) {
+    .ambient-orb-top,
+    .ambient-orb-mid,
+    .ambient-orb-low {
+        width: 420px;
+        height: 420px;
+        opacity: 0.24;
+    }
+}

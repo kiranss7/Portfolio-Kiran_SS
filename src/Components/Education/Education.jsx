@@ -1,5 +1,14 @@
+import { useRef } from 'react'
+import { motion } from 'motion/react'
 import './Education.css'
 import theme_pattern from '../../assets/theme_pattern.svg'
+import HeadingReveal from '../Motion/HeadingReveal'
+import { useRevealInView } from '../Motion/useRevealInView'
+import {
+    MOTION_EASE,
+    staggerGridVariants,
+    staggerCardVariants,
+} from '../Motion/motionVariants'
 
 const educationData = [
     {
@@ -15,21 +24,38 @@ const educationData = [
 ];
 
 const Education = () => {
+    const gridRef = useRef(null)
+    const gridRevealed = useRevealInView(gridRef, 0.1)
+
     return (
-        <section id='education' className='education'>
-            <div className="title-box">
-                <h1>Education</h1>
-                <img src={theme_pattern} alt="pattern" loading="lazy" />
-            </div>
-            <div className="education-container">
+        <section id='education' className='education hud-section'>
+            <HeadingReveal>
+                <div className="title-box">
+                    <h1>Education</h1>
+                    <img src={theme_pattern} alt="pattern" />
+                </div>
+            </HeadingReveal>
+            <motion.div
+                ref={gridRef}
+                className="education-container"
+                variants={staggerGridVariants}
+                initial="hidden"
+                animate={gridRevealed ? 'visible' : 'hidden'}
+            >
                 {educationData.map((item) => (
-                    <div key={item.degree} className="education-item">
+                    <motion.div
+                        key={item.degree}
+                        className="education-item hud-panel"
+                        variants={staggerCardVariants}
+                        whileHover={{ y: -4 }}
+                        transition={{ duration: 0.25, ease: MOTION_EASE }}
+                    >
                         <h2>{item.degree}</h2>
                         <h3>{item.institution}</h3>
                         <p className="education-meta">{item.meta}</p>
-                    </div>
+                    </motion.div>
                 ))}
-            </div>
+            </motion.div>
         </section>
     )
 }

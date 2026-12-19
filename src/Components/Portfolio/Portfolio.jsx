@@ -1,12 +1,27 @@
+import { useRef } from 'react'
+import { motion } from 'motion/react'
 import './Portfolio.css'
 import mywork_data from '../../assets/mywork_data'
 import theme_pattern from '../../assets/theme_pattern.svg'
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
+import Reveal from '../Motion/Reveal'
+import HeadingReveal from '../Motion/HeadingReveal'
+import { useRevealInView } from '../Motion/useRevealInView'
+import {
+    MOTION_EASE,
+    staggerGridVariants,
+    staggerCardVariants,
+} from '../Motion/motionVariants'
 
 const ProjectCard = ({ work }) => (
-    <article className="portfolio-work-card">
+    <motion.article
+        className="portfolio-work-card hud-panel"
+        variants={staggerCardVariants}
+        whileHover={{ y: -4 }}
+        transition={{ duration: 0.25, ease: MOTION_EASE }}
+    >
         <div className="portfolio-img-wrapper">
-            <img className="portfolio-img" src={work.w_img} alt={work.w_name} loading="lazy" />
+            <img className="portfolio-img" src={work.w_img} alt={work.w_name} loading="lazy" decoding="async" />
         </div>
         <div className="portfolio-details">
             <div className="portfolio-info">
@@ -37,32 +52,45 @@ const ProjectCard = ({ work }) => (
                 </div>
             )}
         </div>
-    </article>
+    </motion.article>
 )
 
 const Portfolio = () => {
+    const gridRef = useRef(null)
+    const gridRevealed = useRevealInView(gridRef, 0.1)
+
     return (
-        <section id='portfolio' className='portfolio'>
-            <div id="projects" style={{ position: 'absolute', top: '-100px' }} aria-hidden="true"></div>
-            <div className="title-box">
-                <h1>Projects</h1>
-                <img src={theme_pattern} alt="pattern" loading="lazy" />
-            </div>
-            <div className="portfolio-container">
+        <section id='portfolio' className='portfolio hud-section'>
+            <div id="projects" style={{ position: 'absolute', top: '0px' }} aria-hidden="true"></div>
+            <HeadingReveal>
+                <div className="title-box">
+                    <h1>Projects</h1>
+                    <img src={theme_pattern} alt="pattern" />
+                </div>
+            </HeadingReveal>
+            <motion.div
+                ref={gridRef}
+                className="portfolio-container"
+                variants={staggerGridVariants}
+                initial="hidden"
+                animate={gridRevealed ? 'visible' : 'hidden'}
+            >
                 {mywork_data.map((work) => (
                     <ProjectCard key={work.w_no} work={work} />
                 ))}
-            </div>
-            <a
-                href="https://github.com/kiranss7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="portfolio-showmore"
-                aria-label="View more repositories on GitHub"
-            >
-                <p>View More Repositories on GitHub</p>
-                <FaGithub className="showmore-icon" />
-            </a>
+            </motion.div>
+            <Reveal delay={0.12}>
+                <a
+                    href="https://github.com/kiranss7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="portfolio-showmore"
+                    aria-label="View more repositories on GitHub"
+                >
+                    <p>View More Repositories on GitHub</p>
+                    <FaGithub className="showmore-icon" />
+                </a>
+            </Reveal>
         </section>
     )
 }

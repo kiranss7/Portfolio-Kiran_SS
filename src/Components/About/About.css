@@ -1,73 +1,66 @@
 .about,
 #about {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 80px;
-    padding: 48px 10% 80px;
-    scroll-margin-top: 100px;
+    gap: 48px;
+    padding: 64px 5% 80px;
+    contain: layout paint;
 }
 
-.about-sections {
+.about-content {
     display: flex;
-    gap: 80px;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
     width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
 }
 
-.about-left {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-}
-
-.about-left img {
-    width: 320px;
-    height: auto;
-    border-radius: 20px;
-    object-fit: cover;
-    position: sticky;
-    top: 120px;
-}
-
-.about-right {
-    flex: 1.5;
-    display: flex;
-    flex-direction: column;
-    gap: 35px;
-}
-
-.about-para {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 36px;
+.about .about-para {
+    width: 100%;
+    max-width: 760px;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.75;
     color: #D8D8D8;
-    text-align: justify;
+    text-align: center;
 }
 
-/* Categorized Tech Stack */
+.about .about-para p {
+    text-align: center;
+}
+
+/* Categorized Tech Stack Grid */
 .about-tech-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: stretch;
 }
 
-.tech-category {
+.tech-category.hud-panel {
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
+    background:
+        linear-gradient(rgba(22, 21, 19, 0.78), rgba(22, 21, 19, 0.78)) padding-box,
+        linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(223, 137, 8, 0.28)) border-box;
 }
 
 .tech-category-title {
     font-size: 19px;
     font-weight: 600;
     color: #E6E6E6;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -79,6 +72,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
+    flex-shrink: 0;
     background: linear-gradient(270deg, #DF8908 10%, #B415FF 100%);
 }
 
@@ -100,17 +94,16 @@
     color: #E0E0E0;
     font-size: 14px;
     font-weight: 500;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
     cursor: default;
     -webkit-user-select: none;
     user-select: none;
 }
 
 .tech-pill:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     background: #242429;
     border-color: #B415FF;
-    box-shadow: 0 6px 18px rgba(180, 21, 255, 0.25);
     color: #FFFFFF;
 }
 
@@ -123,57 +116,51 @@
 }
 
 .tech-pill:hover .tech-pill-icon {
-    transform: scale(1.18);
+    transform: scale(1.14);
 }
 
 .tech-pill-name {
     letter-spacing: 0.3px;
 }
 
-/* Responsive styling */
-@media(max-width: 768px) {
+/* Tablet: 2 columns under 1024px */
+@media (max-width: 1023px) {
+    .about-tech-stack {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
 
+/* Mobile section padding matching Education & Projects */
+@media (max-width: 768px) {
     .about,
     #about {
-        gap: 50px;
-        padding: 32px 5% 50px;
-        scroll-margin-top: 80px;
+        gap: 36px;
+        padding: 44px 5% 56px;
     }
 
-    .about-sections {
-        flex-direction: column;
-        gap: 40px;
+    .about-content {
+        gap: 36px;
     }
 
-    .about-left img {
-        width: 250px;
-        position: static;
-    }
-
-    .about-para {
-        font-size: 18px;
-        line-height: 30px;
-    }
-
-    .about-tech-stack {
-        gap: 20px;
+    .about .about-para {
+        font-size: 17px;
+        line-height: 1.7;
     }
 
     .tech-category-title {
         font-size: 17px;
     }
+}
 
-    .tech-pills {
-        gap: 10px;
+/* Mobile grid: 1 column under 640px */
+@media (max-width: 639px) {
+    .about-tech-stack {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
     }
 
-    .tech-pill {
-        padding: 7px 14px;
-        font-size: 14px;
-        gap: 8px;
-    }
-
-    .tech-pill-icon {
-        font-size: 16px;
+    .tech-category.hud-panel {
+        padding: 20px;
     }
 }

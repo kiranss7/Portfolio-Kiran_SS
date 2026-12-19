@@ -1,0 +1,13 @@
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    transform-origin: 0%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #DF8908 0%, #B415FF 100%);
+    will-change: transform;
+    z-index: 120;
+    pointer-events: none;
+}

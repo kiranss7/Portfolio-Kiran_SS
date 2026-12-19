@@ -1,6 +1,15 @@
+import { useRef } from 'react'
+import { motion } from 'motion/react'
 import './Certifications.css'
 import theme_pattern from '../../assets/theme_pattern.svg'
 import { FaExternalLinkAlt, FaFilePdf, FaAward, FaCalendarAlt } from 'react-icons/fa'
+import HeadingReveal from '../Motion/HeadingReveal'
+import { useRevealInView } from '../Motion/useRevealInView'
+import {
+    MOTION_EASE,
+    staggerGridVariants,
+    staggerCardVariants,
+} from '../Motion/motionVariants'
 
 const certificationsData = [
     {
@@ -54,7 +63,12 @@ const certificationsData = [
 ];
 
 const CertificationCard = ({ cert }) => (
-    <article className="certification-card">
+    <motion.article
+        className="certification-card hud-panel"
+        variants={staggerCardVariants}
+        whileHover={{ y: -4 }}
+        transition={{ duration: 0.25, ease: MOTION_EASE }}
+    >
         <div className="certification-top">
             <div className="certification-header">
                 <div className="cert-icon-wrapper" aria-hidden="true">
@@ -107,22 +121,33 @@ const CertificationCard = ({ cert }) => (
                 </a>
             )}
         </div>
-    </article>
+    </motion.article>
 );
 
 const Certifications = () => {
-    return (
-        <section id="certifications" className="certifications scroll-mt-24">
-            <div className="title-box">
-                <h1>Certifications<span className="text-purple-500">.</span></h1>
-                <img src={theme_pattern} alt="pattern" loading="lazy" />
-            </div>
+    const gridRef = useRef(null)
+    const gridRevealed = useRevealInView(gridRef, 0.1)
 
-            <div className="certifications-grid">
+    return (
+        <section id="certifications" className="certifications hud-section">
+            <HeadingReveal>
+                <div className="title-box">
+                    <h1>Certifications<span className="text-purple-500">.</span></h1>
+                    <img src={theme_pattern} alt="pattern" />
+                </div>
+            </HeadingReveal>
+
+            <motion.div
+                ref={gridRef}
+                className="certifications-grid"
+                variants={staggerGridVariants}
+                initial="hidden"
+                animate={gridRevealed ? 'visible' : 'hidden'}
+            >
                 {certificationsData.map((cert) => (
                     <CertificationCard key={cert.title} cert={cert} />
                 ))}
-            </div>
+            </motion.div>
         </section>
     );
 };
