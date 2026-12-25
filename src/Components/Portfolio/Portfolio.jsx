@@ -15,7 +15,7 @@ import {
 
 const ProjectCard = ({ work }) => (
     <motion.article
-        className="portfolio-work-card hud-panel"
+        className="portfolio-work-card"
         variants={staggerCardVariants}
         whileHover={{ y: -4 }}
         transition={{ duration: 0.25, ease: MOTION_EASE }}
@@ -60,7 +60,7 @@ const Portfolio = () => {
     const gridRevealed = useRevealInView(gridRef, 0.1)
 
     return (
-        <section id='portfolio' className='portfolio hud-section'>
+        <section id='portfolio' className='portfolio'>
             <div id="projects" style={{ position: 'absolute', top: '0px' }} aria-hidden="true"></div>
             <HeadingReveal>
                 <div className="title-box">

@@ -41,7 +41,7 @@ const Contact = () => {
     };
 
     return (
-        <section id='contact' className='contact hud-section'>
+        <section id='contact' className='contact'>
             <HeadingReveal>
                 <div className="title-box">
                     <h1>Get in touch</h1>
@@ -72,7 +72,7 @@ const Contact = () => {
                     </div>
                 </Reveal>
                 <Reveal className="contact-right-reveal" delay={0.08}>
-                    <form onSubmit={onSubmitHandler} className="contact-right hud-panel">
+                    <form onSubmit={onSubmitHandler} className="contact-right">
                         {/* Honeypot field for spam bots */}
                         <input
                             type="text"

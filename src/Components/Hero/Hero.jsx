@@ -8,7 +8,6 @@ import { scrollToSection } from '../../utils/scrollToSection'
 import { MOTION_EASE } from '../Motion/motionVariants'
 import HeroBackground from './HeroBackground'
 import HudFrame from './HudFrame'
-import OrbitIcons from './OrbitIcons'
 import StatCards from './StatCards'
 import Typewriter from './Typewriter'
 
@@ -239,7 +238,6 @@ const Hero = ({ playFullIntro = false }) => {
                     <div className="hero-right">
                         <div className="hero-portrait-stage">
                             <div className="hero-portrait-aura" aria-hidden="true" />
-                            <OrbitIcons />
 
                             <motion.div
                                 className="hero-avatar-mouse"

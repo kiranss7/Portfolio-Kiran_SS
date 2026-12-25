@@ -28,7 +28,7 @@ const Education = () => {
     const gridRevealed = useRevealInView(gridRef, 0.1)
 
     return (
-        <section id='education' className='education hud-section'>
+        <section id='education' className='education'>
             <HeadingReveal>
                 <div className="title-box">
                     <h1>Education</h1>
@@ -45,7 +45,7 @@ const Education = () => {
                 {educationData.map((item) => (
                     <motion.div
                         key={item.degree}
-                        className="education-item hud-panel"
+                        className="education-item"
                         variants={staggerCardVariants}
                         whileHover={{ y: -4 }}
                         transition={{ duration: 0.25, ease: MOTION_EASE }}

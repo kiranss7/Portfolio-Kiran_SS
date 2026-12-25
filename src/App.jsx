@@ -12,8 +12,6 @@ import Contact from './Components/Contact/Contact'
 import Footer from './Components/Footer/Footer'
 import ScrollProgress from './Components/Motion/ScrollProgress'
 import AmbientOrbs from './Components/Motion/AmbientOrbs'
-import GlobalParticles from './Components/Motion/GlobalParticles'
-import SectionDivider from './Components/Motion/SectionDivider'
 import Intro from './Components/Intro/Intro'
 
 const INTRO_SESSION_KEY = 'portfolio_intro_seen'
@@ -64,25 +62,15 @@ const PortfolioShell = () => {
         isActive={introActive}
         onComplete={handleIntroComplete}
       />
-      <GlobalParticles />
       <AmbientOrbs />
-      <div className="page-edge-lines" aria-hidden="true">
-        <span className="page-edge-line page-edge-left" />
-        <span className="page-edge-line page-edge-right" />
-      </div>
       <ScrollProgress />
       <Navbar playFullIntro={playFullIntro} />
       <main id="main-content">
         <Hero playFullIntro={playFullIntro} />
-        <SectionDivider />
         <About />
-        <SectionDivider />
         <Education />
-        <SectionDivider />
         <Portfolio />
-        <SectionDivider />
         <Certifications />
-        <SectionDivider />
         <Contact />
       </main>
       <Footer />

@@ -27,6 +27,13 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    background: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.25s ease;
+}
+
+.certification-card:hover {
+    border-color: rgba(168, 85, 247, 0.4);
 }
 
 .certification-top {

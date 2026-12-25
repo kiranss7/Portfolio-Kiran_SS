@@ -19,16 +19,6 @@
     z-index: 0;
 }
 
-.hero-grid-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-        radial-gradient(ellipse 75% 60% at 50% 42%, rgba(168, 85, 247, 0.05) 0%, transparent 72%),
-        linear-gradient(to right, rgba(168, 85, 247, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(168, 85, 247, 0.055) 1px, transparent 1px);
-    background-size: 100% 100%, 56px 56px, 56px 56px;
-}
-
 .hero-center-bloom {
     position: absolute;
     top: 50%;
@@ -84,71 +74,21 @@
     background: radial-gradient(circle at center, transparent 48%, rgba(12, 11, 10, 0.72) 100%);
 }
 
-/* ================= HUD FRAME ================= */
+/* ================= HERO FRAME ================= */
 .hud-frame {
     position: relative;
     z-index: 2;
     width: 100%;
     max-width: 1420px;
     border-radius: 24px;
-    border: 1px solid rgba(168, 85, 247, 0.25);
-    background: rgba(22, 21, 19, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(22, 21, 19, 0.65);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     padding: 44px 48px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-}
-
-.hud-edge-glow {
-    position: absolute;
-    top: 14%;
-    bottom: 14%;
-    width: 2px;
-    border-radius: 9999px;
-    pointer-events: none;
-}
-
-.hud-edge-left {
-    left: 0;
-    background: linear-gradient(to bottom, transparent, #a855f7 35%, #B415FF 65%, transparent);
-}
-
-.hud-edge-right {
-    right: 0;
-    background: linear-gradient(to bottom, transparent, #DF8908 35%, #f97316 65%, transparent);
-}
-
-.hud-corner {
-    position: absolute;
-    width: 26px;
-    height: 26px;
-    pointer-events: none;
-    z-index: 4;
-}
-
-.hud-corner-tl {
-    top: 12px;
-    left: 12px;
-}
-
-.hud-corner-tr {
-    top: 12px;
-    right: 12px;
-    transform: rotate(90deg);
-}
-
-.hud-corner-br {
-    bottom: 12px;
-    right: 12px;
-    transform: rotate(180deg);
-}
-
-.hud-corner-bl {
-    bottom: 12px;
-    left: 12px;
-    transform: rotate(-90deg);
 }
 
 /* ================= TWO-COLUMN CONTENT ================= */
@@ -442,80 +382,6 @@
     z-index: 0;
 }
 
-.hero-orbit-layer {
-    position: absolute;
-    width: clamp(300px, 34vw, 396px);
-    height: clamp(300px, 34vw, 396px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.hero-hud-ticks-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    will-change: transform;
-    animation: heroSpinSlow 48s linear infinite;
-}
-
-.hero-orbit-ring {
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
-    will-change: transform;
-    animation: heroSpinSlow 30s linear infinite;
-}
-
-.hero-orbit-slot {
-    position: absolute;
-    inset: 0;
-}
-
-.hero-orbit-anchor {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    margin-left: -18px;
-}
-
-.hero-orbit-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(22, 21, 19, 0.92);
-    border: 1px solid rgba(168, 85, 247, 0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    will-change: transform;
-    animation: heroSpinReverse 30s linear infinite;
-}
-
-@keyframes heroSpinSlow {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes heroSpinReverse {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(-360deg);
-    }
-}
-
 .hero-avatar-mouse {
     position: relative;
     z-index: 2;
@@ -756,10 +622,6 @@
     #home {
         min-height: calc(100svh - 74px);
         padding: 12px;
-    }
-
-    .hero-orbit-layer {
-        display: none;
     }
 
     .hud-frame {

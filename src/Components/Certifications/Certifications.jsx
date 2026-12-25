@@ -64,7 +64,7 @@ const certificationsData = [
 
 const CertificationCard = ({ cert }) => (
     <motion.article
-        className="certification-card hud-panel"
+        className="certification-card"
         variants={staggerCardVariants}
         whileHover={{ y: -4 }}
         transition={{ duration: 0.25, ease: MOTION_EASE }}
@@ -129,7 +129,7 @@ const Certifications = () => {
     const gridRevealed = useRevealInView(gridRef, 0.1)
 
     return (
-        <section id="certifications" className="certifications hud-section">
+        <section id="certifications" className="certifications">
             <HeadingReveal>
                 <div className="title-box">
                     <h1>Certifications<span className="text-purple-500">.</span></h1>

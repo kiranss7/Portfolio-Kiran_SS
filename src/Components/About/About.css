@@ -43,7 +43,7 @@
     align-items: stretch;
 }
 
-.tech-category.hud-panel {
+.tech-category {
     border-radius: 16px;
     padding: 24px;
     min-width: 0;
@@ -51,9 +51,13 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    background:
-        linear-gradient(rgba(22, 21, 19, 0.78), rgba(22, 21, 19, 0.78)) padding-box,
-        linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(223, 137, 8, 0.28)) border-box;
+    background: rgba(22, 21, 19, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.25s ease;
+}
+
+.tech-category:hover {
+    border-color: rgba(168, 85, 247, 0.4);
 }
 
 .tech-category-title {
@@ -160,7 +164,7 @@
         gap: 18px;
     }
 
-    .tech-category.hud-panel {
+    .tech-category {
         padding: 20px;
     }
 }

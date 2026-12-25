@@ -67,7 +67,7 @@ const About = () => {
     const contentRevealed = useRevealInView(contentRef, 0.1)
 
     return (
-        <section id='about' className='about hud-section'>
+        <section id='about' className='about'>
             <HeadingReveal>
                 <div className="title-box">
                     <h1>About me</h1>
@@ -90,7 +90,7 @@ const About = () => {
                     {skillCategories.map((cat) => (
                         <motion.div
                             key={cat.category}
-                            className="tech-category hud-panel"
+                            className="tech-category"
                             variants={staggerCardVariants}
                             whileHover={{ y: -4 }}
                             transition={{ duration: 0.25, ease: MOTION_EASE }}

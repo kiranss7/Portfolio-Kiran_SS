@@ -2,17 +2,13 @@ import { motion } from 'motion/react'
 import { MOTION_EASE } from '../Motion/motionVariants'
 
 /**
- * Lightweight layered background behind the Hero HUD frame:
- * static subtle grid, soft radial-gradient orbs (zero filter: blur),
- * center radial bloom, and vignette.
+ * Soft radial ambient background behind the Hero frame.
  */
 const HeroBackground = ({ playFullIntro }) => {
     const bloomDelay = playFullIntro ? 3.15 : 0.04
 
     return (
         <div className="hero-bg-layers" aria-hidden="true">
-            <div className="hero-grid-bg" />
-
             <motion.div
                 className="hero-center-bloom"
                 initial={{ opacity: 0, scale: 0.7 }}
