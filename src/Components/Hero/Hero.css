@@ -361,8 +361,8 @@
 
 .hero-portrait-stage {
     position: relative;
-    width: min(410px, 100%);
-    height: clamp(320px, 42vw, 430px);
+    width: min(360px, 100%);
+    height: clamp(260px, 32vw, 360px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -370,14 +370,13 @@
 
 .hero-portrait-aura {
     position: absolute;
-    width: 96%;
-    height: 96%;
+    width: 92%;
+    height: 92%;
     border-radius: 50%;
     background: radial-gradient(circle,
-            rgba(180, 21, 255, 0.24) 0%,
-            rgba(223, 137, 8, 0.14) 40%,
-            rgba(180, 21, 255, 0.04) 60%,
-            transparent 75%);
+            rgba(180, 21, 255, 0.14) 0%,
+            rgba(223, 137, 8, 0.08) 42%,
+            transparent 72%);
     pointer-events: none;
     z-index: 0;
 }
@@ -388,15 +387,15 @@
     will-change: transform;
 }
 
-/* Opacity-pulsing halo pseudo-element replacing animated box-shadow */
+/* Subtle opacity-pulsing halo behind portrait */
 .hero-avatar-mouse::before {
     content: '';
     position: absolute;
-    inset: -32px;
+    inset: -22px;
     border-radius: 50%;
     background: radial-gradient(circle,
-            rgba(180, 21, 255, 0.38) 0%,
-            rgba(223, 137, 8, 0.22) 45%,
+            rgba(180, 21, 255, 0.24) 0%,
+            rgba(223, 137, 8, 0.14) 45%,
             transparent 72%);
     pointer-events: none;
     z-index: 0;
@@ -408,11 +407,11 @@
 
     0%,
     100% {
-        opacity: 0.45;
+        opacity: 0.3;
     }
 
     50% {
-        opacity: 0.95;
+        opacity: 0.55;
     }
 }
 
@@ -449,96 +448,6 @@
     background: #161513;
     -webkit-mask-image: linear-gradient(to bottom, #000000 72%, rgba(0, 0, 0, 0.12) 100%);
     mask-image: linear-gradient(to bottom, #000000 72%, rgba(0, 0, 0, 0.12) 100%);
-}
-
-/* FLOATING STAT CARDS */
-.hero-stats-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 4;
-    will-change: transform;
-}
-
-.hero-stat-card {
-    position: absolute;
-    pointer-events: auto;
-}
-
-.stat-card-1 {
-    top: 12%;
-    left: -10px;
-}
-
-.stat-card-2 {
-    top: 14%;
-    right: -12px;
-}
-
-.stat-card-3 {
-    bottom: 16%;
-    left: -16px;
-}
-
-.stat-card-4 {
-    bottom: 14%;
-    right: -8px;
-}
-
-.hero-stat-bob {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 14px;
-    border-radius: 14px;
-    background: rgba(22, 21, 19, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
-    animation: heroStatBob 3.8s ease-in-out infinite;
-}
-
-@keyframes heroStatBob {
-
-    0%,
-    100% {
-        transform: translate3d(0, 0, 0);
-    }
-
-    50% {
-        transform: translate3d(0, -6px, 0);
-    }
-}
-
-.hero-stat-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: rgba(168, 85, 247, 0.16);
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    color: #DF8908;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    flex-shrink: 0;
-}
-
-.hero-stat-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-}
-
-.hero-stat-value {
-    font-size: 14px;
-    font-weight: 700;
-    color: #FFFFFF;
-}
-
-.hero-stat-label {
-    font-size: 11px;
-    color: #9CA3AF;
-    font-weight: 500;
 }
 
 /* ================= SCROLL INDICATOR ================= */
@@ -609,11 +518,6 @@
     .hud-main-grid {
         gap: 24px;
     }
-
-    .stat-card-2,
-    .stat-card-3 {
-        display: none;
-    }
 }
 
 @media (max-width: 768px) {
@@ -640,28 +544,14 @@
     }
 
     .hero-portrait-stage {
-        height: 250px;
+        height: 224px;
         width: 100%;
-        max-width: 310px;
+        max-width: 260px;
     }
 
     .hero-avatar-frame {
         width: 204px;
         height: 204px;
-    }
-
-    .stat-card-1 {
-        top: 6%;
-        left: 0;
-    }
-
-    .stat-card-4 {
-        bottom: 6%;
-        right: 0;
-    }
-
-    .hero-stat-bob {
-        padding: 7px 11px;
     }
 
     .hero-left {

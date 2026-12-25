@@ -8,7 +8,6 @@ import { scrollToSection } from '../../utils/scrollToSection'
 import { MOTION_EASE } from '../Motion/motionVariants'
 import HeroBackground from './HeroBackground'
 import HudFrame from './HudFrame'
-import StatCards from './StatCards'
 import Typewriter from './Typewriter'
 
 const NAME_WORDS = ['Kiran', 'S', 'S']
@@ -22,16 +21,12 @@ const Hero = ({ playFullIntro = false }) => {
     const mouseParallaxReadyRef = useRef(false)
     const finePointerRef = useRef(false)
 
-    // Mouse parallax ONLY on hero portrait and stat cards (no React re-renders)
+    // Mouse parallax ONLY on hero portrait (no React re-renders)
     const rawPortraitX = useMotionValue(0)
     const rawPortraitY = useMotionValue(0)
-    const rawStatsX = useMotionValue(0)
-    const rawStatsY = useMotionValue(0)
 
     const portraitMouseX = useSpring(rawPortraitX, SPRING_CONFIG)
     const portraitMouseY = useSpring(rawPortraitY, SPRING_CONFIG)
-    const statsMouseX = useSpring(rawStatsX, SPRING_CONFIG)
-    const statsMouseY = useSpring(rawStatsY, SPRING_CONFIG)
 
     const avatarDelay = playFullIntro ? 3.38 : 0.12
     const avatarDuration = playFullIntro ? 0.65 : 0.55
@@ -49,8 +44,6 @@ const Hero = ({ playFullIntro = false }) => {
     const resetParallax = () => {
         rawPortraitX.set(0)
         rawPortraitY.set(0)
-        rawStatsX.set(0)
-        rawStatsY.set(0)
     }
 
     useEffect(() => {
@@ -71,8 +64,6 @@ const Hero = ({ playFullIntro = false }) => {
                     if (!visible) {
                         rawPortraitX.set(0)
                         rawPortraitY.set(0)
-                        rawStatsX.set(0)
-                        rawStatsY.set(0)
                     }
                 },
                 { threshold: 0 }
@@ -84,7 +75,7 @@ const Hero = ({ playFullIntro = false }) => {
             window.clearTimeout(parallaxTimer)
             observer?.disconnect()
         }
-    }, [rawPortraitX, rawPortraitY, rawStatsX, rawStatsY, sequenceEndMs])
+    }, [rawPortraitX, rawPortraitY, sequenceEndMs])
 
     const handleHeroPointerMove = (event) => {
         if (!finePointerRef.current || !mouseParallaxReadyRef.current || !heroVisibleRef.current) {
@@ -95,8 +86,6 @@ const Hero = ({ playFullIntro = false }) => {
 
         rawPortraitX.set(-normX * 13)
         rawPortraitY.set(-normY * 13)
-        rawStatsX.set(-normX * 20)
-        rawStatsY.set(-normY * 20)
     }
 
     const handleScrollTarget = (targetId) => {
@@ -281,12 +270,6 @@ const Hero = ({ playFullIntro = false }) => {
                                     />
                                 </motion.div>
                             </motion.div>
-
-                            <StatCards
-                                playFullIntro={playFullIntro}
-                                mouseX={statsMouseX}
-                                mouseY={statsMouseY}
-                            />
                         </div>
                     </div>
                 </div>
